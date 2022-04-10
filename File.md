@@ -12,4 +12,22 @@
 * 主 × 副：逐像素计算主窗口和副窗口灰度值的积，缩放到 0 ~ 255 后保存在副窗口中。
 * 主 ÷ 副：逐像素计算主窗口和副窗口灰度值的商，缩放到 0 ~ 255 后保存在副窗口中。
 * 副 ÷ 主：逐像素计算副窗口和主窗口灰度值的商，缩放到 0 ~ 255 后保存在副窗口中。
+* 主 -> 副：将主窗口图片、频谱数据拷贝至副窗口。
+* 副 -> 主：将副窗口图片、频谱数据拷贝至主窗口。
+* 导入图像：从外部加载图片至副窗口中（仅支持灰度图像）。
+* 从频谱重建图像：将主窗口作为功率/相位，副窗口作为相位/功率，计算反傅里叶变换重建空域。
+
 * 对数变换：使用如下公式：
+<div align=center><img src="https://latex.codecogs.com/png.image?\large&space;\dpi{150}\bg{white}z&space;=&space;clog(1&space;&plus;&space;r)" title="https://latex.codecogs.com/png.image?\large \dpi{150}\bg{white}z = clog(1 + r)" /></div>
+对每个像素进行处理，其中 r 为原始灰度，c 为变换系数，z 为最终灰度，缩放到 0 ~ 255 后保存在副窗口中。
+
+* 伽马变换：使用如下公式：
+<div align=center><img src="https://latex.codecogs.com/png.image?\large&space;\dpi{150}\bg{white}z&space;=&space;cr^\gamma" title="https://latex.codecogs.com/png.image?\large \dpi{150}\bg{white}z = cr^\gamma" /></div>
+对每个像素进行处理，其中 r 为原始灰度，gamma 为变换指数，c 一般取 1，z 为最终灰度，缩放到 0 ~ 255 后保存在副窗口中。
+
+### 保存
+将主窗口图片写入到标题栏指定的路径。
+### 另存为
+将主窗口图片保存至选定的路径。
+### 导出 TXT
+将主窗口图片的像素信息（RGB通道）以文本格式保存至选定的路径。
